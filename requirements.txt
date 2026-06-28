@@ -1,0 +1,8 @@
+# RegretNet — dependencies (CPU is sufficient; CUDA used automatically if present).
+# Install (fast, with uv):
+#   uv venv .venv && uv pip install -r requirements.txt
+# or with pip:
+#   python -m venv .venv && .venv/bin/pip install -r requirements.txt
+torch>=2.0
+numpy>=1.24
+matplotlib>=3.7

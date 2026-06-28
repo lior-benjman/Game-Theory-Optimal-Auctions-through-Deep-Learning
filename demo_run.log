@@ -1,0 +1,36 @@
+RegretNet [DEMO] | n=2 m=2 hidden=(100, 100) | device=cpu | seed=0
+
+Training on cpu | steps=4000 batch=1024 rho0=1.0 Q=100
+------------------------------------------------------------------------
+step      1 | rev 0.3191 | regret(mean) 0.15808 | per-bidder [0.1593, 0.1569] | rho 1.0 | lambda [0.000, 0.000]
+step    200 | rev 1.3080 | regret(mean) 0.19059 | per-bidder [0.1969, 0.1842] | rho 1.0 | lambda [0.379, 0.365]
+step    400 | rev 1.2937 | regret(mean) 0.16519 | per-bidder [0.1707, 0.1596] | rho 1.0 | lambda [0.730, 0.705]
+step    600 | rev 1.2911 | regret(mean) 0.15661 | per-bidder [0.1584, 0.1548] | rho 1.0 | lambda [1.033, 1.034]
+step    800 | rev 1.2728 | regret(mean) 0.14948 | per-bidder [0.1367, 0.1623] | rho 1.0 | lambda [1.314, 1.352]
+step   1000 | rev 1.2781 | regret(mean) 0.14673 | per-bidder [0.1471, 0.1463] | rho 2.0 | lambda [1.624, 1.620]
+step   1200 | rev 1.2685 | regret(mean) 0.14048 | per-bidder [0.1418, 0.1391] | rho 2.0 | lambda [2.185, 2.193]
+step   1400 | rev 1.2458 | regret(mean) 0.13533 | per-bidder [0.1259, 0.1448] | rho 2.0 | lambda [2.724, 2.743]
+step   1600 | rev 0.9291 | regret(mean) 0.01886 | per-bidder [0.0163, 0.0215] | rho 2.0 | lambda [3.024, 3.067]
+step   1800 | rev 0.9348 | regret(mean) 0.01257 | per-bidder [0.0124, 0.0127] | rho 2.0 | lambda [3.076, 3.116]
+step   2000 | rev 0.9286 | regret(mean) 0.01228 | per-bidder [0.0135, 0.0111] | rho 3.0 | lambda [3.127, 3.164]
+step   2200 | rev 0.9365 | regret(mean) 0.01267 | per-bidder [0.0115, 0.0138] | rho 3.0 | lambda [3.197, 3.242]
+step   2400 | rev 0.9284 | regret(mean) 0.01094 | per-bidder [0.0108, 0.0111] | rho 3.0 | lambda [3.257, 3.310]
+step   2600 | rev 0.9278 | regret(mean) 0.01010 | per-bidder [0.0097, 0.0105] | rho 3.0 | lambda [3.315, 3.378]
+step   2800 | rev 0.9264 | regret(mean) 0.00887 | per-bidder [0.0092, 0.0085] | rho 3.0 | lambda [3.378, 3.437]
+step   3000 | rev 0.9386 | regret(mean) 0.01042 | per-bidder [0.0110, 0.0099] | rho 4.0 | lambda [3.443, 3.498]
+step   3200 | rev 0.9263 | regret(mean) 0.01037 | per-bidder [0.0110, 0.0097] | rho 4.0 | lambda [3.527, 3.578]
+step   3400 | rev 0.9124 | regret(mean) 0.00940 | per-bidder [0.0089, 0.0099] | rho 4.0 | lambda [3.602, 3.653]
+step   3600 | rev 0.9234 | regret(mean) 0.00909 | per-bidder [0.0097, 0.0085] | rho 4.0 | lambda [3.686, 3.728]
+step   3800 | rev 0.9234 | regret(mean) 0.00850 | per-bidder [0.0085, 0.0085] | rho 4.0 | lambda [3.753, 3.797]
+step   4000 | rev 0.9176 | regret(mean) 0.00924 | per-bidder [0.0097, 0.0088] | rho 5.0 | lambda [3.830, 3.866]
+------------------------------------------------------------------------
+Training finished in 403.9s
+
+========================================================================
+VALIDATION (held-out set)
+  revenue            : 0.9201   (paper optimal ~0.878)
+  eval regret (mean) : 0.01054
+  eval regret/bidder : [0.01047, 0.01061]
+========================================================================
+
+Saved training curves to training_curves.png
