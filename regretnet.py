@@ -16,7 +16,7 @@ payment network) and trained to maximize expected revenue subject to an
 (approximate) dominant-strategy incentive compatibility (DSIC) constraint.
 DSIC is relaxed into the requirement that the *expected ex-post regret* be
 zero, and this constraint is enforced softly with the augmented Lagrangian
-method. Individual Rationality (IR) is guaranteed by construction.
+method. Individual Rationality (IR) is guaran~teed by construction.
 
 Key design points (see the paper, Sections 2-4):
 
