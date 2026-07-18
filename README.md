@@ -1,4 +1,10 @@
 # Game-Theory-Optimal-Auctions-through-Deep-Learning
+
+# Command for launching the auction: 
+# py -3.10 regretnet.py --full 
+# Or
+# python regretnet.py --full //for CUDA instead if CPU.
+
 Optimal Auctions through Deep Learning, Gane Theory Academic Project Dr Raz Lin
 A self-contained PyTorch implementation of the RegretNet architecture for the
 revenue-maximizing multi-item auction design problem, configured for the

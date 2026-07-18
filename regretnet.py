@@ -52,7 +52,10 @@ Reference: P. Dütting, Z. Feng, H. Narasimhan, D. C. Parkes, S. S. Ravindranath
 from __future__ import annotations
 
 import argparse
+from contextlib import contextmanager
+import sys
 import time
+import traceback
 from dataclasses import dataclass, field
 
 import torch
@@ -74,6 +77,39 @@ import matplotlib.pyplot as plt
 N_BIDDERS = 2
 N_ITEMS = 2
 HIDDEN = (100, 100)  # hidden layer widths for both allocation and payment nets
+FULL_RUN_LOG_PATH = "full_run.log"
+
+
+class Tee:
+    """Write stream output to several destinations."""
+
+    def __init__(self, *streams) -> None:
+        self.streams = streams
+
+    def write(self, data: str) -> int:
+        for stream in self.streams:
+            stream.write(data)
+        return len(data)
+
+    def flush(self) -> None:
+        for stream in self.streams:
+            stream.flush()
+
+
+@contextmanager
+def tee_output(log_path: str):
+    """Mirror stdout/stderr to a log file while preserving console output."""
+    original_stdout = sys.stdout
+    original_stderr = sys.stderr
+
+    with open(log_path, "w", encoding="utf-8", buffering=1) as log_file:
+        sys.stdout = Tee(original_stdout, log_file)
+        sys.stderr = Tee(original_stderr, log_file)
+        try:
+            yield
+        finally:
+            sys.stdout = original_stdout
+            sys.stderr = original_stderr
 
 
 @dataclass
@@ -514,29 +550,41 @@ def main() -> None:
         cfg = demo_config(args.seed)
         mode_name = "DEMO"
 
-    torch.manual_seed(cfg.seed)
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    def run_experiment() -> None:
+        torch.manual_seed(cfg.seed)
+        device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
-    print(f"RegretNet [{mode_name}] | n={cfg.n} m={cfg.m} hidden={cfg.hidden} "
-          f"| device={device} | seed={cfg.seed}")
+        print(f"RegretNet [{mode_name}] | n={cfg.n} m={cfg.m} hidden={cfg.hidden} "
+              f"| device={device} | seed={cfg.seed}")
 
-    net = RegretNet(cfg.n, cfg.m, cfg.hidden).to(device)
-    train(net, cfg, device)
+        net = RegretNet(cfg.n, cfg.m, cfg.hidden).to(device)
+        train(net, cfg, device)
 
-    # Honest evaluation on a fixed held-out validation set.
-    torch.manual_seed(cfg.seed + 12345)  # distinct draw from training
-    v_val = sample_valuations(cfg.val_batch_size, cfg, device)
-    _, val_rev, _ = truthful_outcome(net, v_val)
-    rgt = eval_regret(net, v_val, cfg)
+        # Honest evaluation on a fixed held-out validation set.
+        torch.manual_seed(cfg.seed + 12345)  # distinct draw from training
+        v_val = sample_valuations(cfg.val_batch_size, cfg, device)
+        _, val_rev, _ = truthful_outcome(net, v_val)
+        rgt = eval_regret(net, v_val, cfg)
 
-    print("\n" + "=" * 72)
-    print("VALIDATION (held-out set)")
-    print(f"  revenue            : {val_rev.item():.4f}   (paper optimal ~0.878)")
-    print(f"  eval regret (mean) : {rgt.mean().item():.5f}")
-    print(f"  eval regret/bidder : [{', '.join(f'{r:.5f}' for r in rgt.tolist())}]")
-    print("=" * 72)
+        print("\n" + "=" * 72)
+        print("VALIDATION (held-out set)")
+        print(f"  revenue            : {val_rev.item():.4f}   (paper optimal ~0.878)")
+        print(f"  eval regret (mean) : {rgt.mean().item():.5f}")
+        print(f"  eval regret/bidder : [{', '.join(f'{r:.5f}' for r in rgt.tolist())}]")
+        print("=" * 72)
 
-    plot_curves(cfg)
+        plot_curves(cfg)
+
+    if args.full:
+        with tee_output(FULL_RUN_LOG_PATH):
+            print(f"Writing full run log to {FULL_RUN_LOG_PATH}")
+            try:
+                run_experiment()
+            except Exception:
+                traceback.print_exc()
+                raise SystemExit(1)
+    else:
+        run_experiment()
 
 
 if __name__ == "__main__":
