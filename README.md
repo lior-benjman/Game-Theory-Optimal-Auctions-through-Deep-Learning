@@ -40,7 +40,7 @@ Key design points (see the paper, Sections 2-4):
 
 Usage:
     python regretnet.py            # fast demo (~4k steps, a few minutes on CPU)
-   r python egretnet.py --full     # faithful run (~70k steps) -> revenue ~0.878
+    python regretnet.py --full     # faithful run (~70k steps) -> revenue ~0.878
     python regretnet.py --smoke    # ~50-step sanity check
     python regretnet.py --seed 7   # set the RNG seed
 
